@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Дневник переписки</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<form id="login" hidden>
+  <div class="book">
+    <h1 class="display">Дневник переписки</h1>
+    <input id="password" type="password" placeholder="Пароль" aria-label="Пароль" autocomplete="current-password" required>
+    <button class="main">Открыть</button>
+    <p id="login-error" role="alert"></p>
+  </div>
+</form>
+
+<div id="cover" hidden>
+  <div class="book">
+    <h1 class="display" id="cover-title"></h1>
+    <div class="muted" id="cover-dates"></div>
+    <ul class="stats" id="stats"></ul>
+    <button class="main" id="cover-continue">Продолжить чтение</button>
+    <button id="cover-start">Читать с начала</button>
+    <button id="cover-random">Случайный момент</button>
+  </div>
+</div>
+
+<div id="app" hidden>
+  <aside id="side">
+    <nav class="tabs">
+      <button data-tab="dates" class="on">Даты</button>
+      <button data-tab="search">Поиск</button>
+      <button data-tab="media">Медиа</button>
+      <button id="side-close" class="icon" aria-label="Закрыть">✕</button>
+    </nav>
+    <section id="tab-dates" class="pane">
+      <label class="field">Перейти к дню <input type="date" id="date-input"></label>
+      <div class="row"><button id="go-start">В начало</button><button id="go-end">В конец</button></div>
+      <div id="days"></div>
+    </section>
+    <section id="tab-search" class="pane" hidden>
+      <input type="search" id="query" placeholder="Слово или фраза">
+      <p id="found" class="muted"></p>
+      <div id="results"></div>
+    </section>
+    <section id="tab-media" class="pane" hidden>
+      <div id="kinds" class="chips"></div>
+      <div id="gallery"></div>
+    </section>
+    <button id="logout">Выйти</button>
+  </aside>
+
+  <main>
+    <header>
+      <button id="menu" class="icon" aria-label="Даты, поиск, медиа">☰</button>
+      <h2><button id="home" class="display" title="К обложке"></button></h2>
+      <button id="random" class="icon" title="Случайный момент" aria-label="Случайный момент"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1"/><circle cx="15" cy="15" r="1"/><circle cx="12" cy="12" r="1"/></svg></button>
+      <button id="theme" class="icon" title="День или вечер" aria-label="День или вечер">◐</button>
+    </header>
+    <div id="player" hidden>
+      <button id="p-toggle" class="icon" aria-label="Пауза"></button>
+      <button id="p-name" class="link"></button>
+      <button id="p-speed"></button>
+      <button id="p-stop" class="icon" aria-label="Закрыть плеер">✕</button>
+    </div>
+    <div id="view">
+      <div id="now"></div>
+      <div id="chat"><div id="stream"></div></div>
+    </div>
+  </main>
+</div>
+
+<div id="box" hidden>
+  <div class="box-bar">
+    <span id="box-info"></span>
+    <button id="box-go">В чате</button>
+    <button id="box-close" class="icon" aria-label="Закрыть">✕</button>
+  </div>
+  <button id="box-prev" class="arrow" aria-label="Назад">‹</button>
+  <div id="box-stage"></div>
+  <button id="box-next" class="arrow" aria-label="Вперёд">›</button>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
